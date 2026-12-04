@@ -63,11 +63,11 @@ for dist, edges in discretiser.items():
     # values are the same as `dist`, and the diagonal lengths must be equal.
     for cs in edge_pairs:  # cs -> candidate_square
         # Note that e in cs is a tuple of (x,y) points, i.e., e=((x,y),(x,y))
-        points = [cs[0][0], cs[0][1], cs[1][0], cs[1][1]]
+        square_points = [cs[0][0], cs[0][1], cs[1][0], cs[1][1]]
         # Assert unique points by comparing cardinality of list to set
-        if len(points) == len(set(points)):
+        if len(square_points) == len(set(square_points)):
             # Get hash of all edge lengths
-            p_combs = combinations(points, 2)
+            p_combs = combinations(square_points, 2)
             lengths = [hash(abs(p[1][0] - p[0][0]), abs(p[1][1] - p[0][1])) for p in p_combs]
             # Check that there exist four equal edge lengths
             # and two other diagonal edge lengths
@@ -76,6 +76,5 @@ for dist, edges in discretiser.items():
 # Algorithm will double-count squares since consider both edge pairs
 n //= 2
             
-
 print("---PART 2---")
 print(n)
